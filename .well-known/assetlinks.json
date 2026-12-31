@@ -1,0 +1,8 @@
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "com.catchlight.puzzle",
+    "sha256_cert_fingerprints": ["9E:69:40:38:CC:70:FF:F8:CC:EA:34:17:6B:9B:99:E2:44:3B:96:FB:B7:0E:CA:6B:AE:24:04:98:E4:92:4D:15"]
+  }
+}]

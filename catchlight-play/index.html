@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><meta name="robots" content="noindex"><title>Play me in Catchlight</title>
+<meta property="og:title" content="Play me in Catchlight"><meta property="og:description" content="A light puzzle for two. The same rooms for both of us: who lights them first?">
+<style>:root{--bg:#f4ecdf;--ink:#1d1712;--soft:#5b4f43;--link:#8a4a08;--slab:#e6d3b8}@media(prefers-color-scheme:dark){:root{--bg:#14100b;--ink:#f4ecdf;--soft:#c3b5a3;--link:#eb9f52;--slab:#3a2114}}body{margin:0;background:var(--bg);color:var(--soft);font:17px/1.6 system-ui,sans-serif}main{max-width:520px;margin:auto;padding:48px 22px 80px}h1,h2{color:var(--ink);line-height:1.15;letter-spacing:-.02em}h1{font-size:40px;margin:0 0 8px}h2{font-size:23px;margin:36px 0 8px}p,ol{margin:0 0 12px}ol{padding-left:22px}a{color:var(--link)}.code{background:var(--slab);padding:14px 18px;margin:24px 0 14px}.code b{display:block;color:var(--ink);font-size:46px;line-height:1.1;letter-spacing:.08em}.go{display:block;background:var(--ink);color:var(--bg);text-align:center;text-decoration:none;font-weight:700;font-size:20px;padding:16px}[hidden]{display:none}</style></head><body><main>
+<h1>Your friend wants to play</h1>
+<p>Catchlight is a light puzzle for Android. You both get the same rooms. Light every corner before your friend does.</p>
+<div id="has" hidden><div class="code">Match code<b id="code"></b></div><a class="go" id="open" href="#none">Open in Catchlight</a></div>
+<p id="bad" hidden>This link has no match code in it. Ask your friend to send the invite again.</p>
+<h2 id="none">Don’t have the game yet?</h2>
+<p>Catchlight isn’t on Google Play yet. Ask the friend who invited you to send you the test version for Android. There is no iPhone version.</p>
+<ol><li>Install the game and sign in with Google.</li><li>Open this link again, or tap 1v1, then Enter a code, and type the code.</li></ol>
+<p>An invite stays open for three days.</p>
+<p><a href="../catchlight-privacy/">Privacy policy</a></p>
+<script>
+var c=(new URLSearchParams(location.search).get('c')||'').toUpperCase(),ok=/^[2-9A-HJKMNP-Z]{6}$/.test(c);
+document.getElementById(ok?'has':'bad').hidden=false;
+if(ok){document.getElementById('code').textContent=c;
+  // Android opens the game, or comes back to this page when it isn't installed
+  if(/Android/i.test(navigator.userAgent))document.getElementById('open').href='intent://play/'+c+'#Intent;scheme=catchlight;package=com.catchlight.puzzle;S.browser_fallback_url='+encodeURIComponent(location.origin+location.pathname+'?c='+c+'#none')+';end';
+  else document.getElementById('open').hidden=true}
+</script>
+</main></body></html>
